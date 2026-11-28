@@ -149,7 +149,11 @@ public partial class MainWindow : Window
 
     void WerkBeheerderBij()
     {
-        AdminChip.Background = new SolidColorBrush(_beheerder ? Color.FromArgb(0x1A, 0x5D, 0xFF, 0x9B) : Color.FromArgb(0x1A, 0xFF, 0x9F, 0x0A));
+        // Outlined chip, like the status badges in the CMS
+        AdminChip.Background = Brushes.Transparent;
+        AdminChip.BorderThickness = new Thickness(1);
+        AdminChip.BorderBrush = _beheerder ? Kleuren.Ok : Kleuren.Warn;
+        AdminChip.Padding = new Thickness(10, 3, 10, 3);
         AdminTekst.Text = _beheerder ? "Beheerder ✓" : "Geen beheerder";
         AdminTekst.Foreground = _beheerder ? Kleuren.Ok : Kleuren.Warn;
         AdminKnop.Visibility = _beheerder ? Visibility.Collapsed : Visibility.Visible;

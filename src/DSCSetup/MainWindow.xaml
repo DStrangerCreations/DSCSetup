@@ -32,10 +32,10 @@
         </Grid>
 
         <!-- ===== navigation ===== -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="24,10,28,12">
-            <RadioButton x:Name="NavApps" Style="{StaticResource NavPill}" Content="Apps" IsChecked="True" Checked="Nav_Checked"/>
-            <RadioButton x:Name="NavTweaks" Style="{StaticResource NavPill}" Content="Windows opschonen" Checked="Nav_Checked"/>
-            <RadioButton x:Name="NavLog" Style="{StaticResource NavPill}" Content="Logboek" Checked="Nav_Checked"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="26,10,28,12">
+            <RadioButton x:Name="NavApps" Style="{StaticResource NavTab}" Content="Apps" IsChecked="True" Checked="Nav_Checked"/>
+            <RadioButton x:Name="NavTweaks" Style="{StaticResource NavTab}" Content="Windows opschonen" Checked="Nav_Checked"/>
+            <RadioButton x:Name="NavLog" Style="{StaticResource NavTab}" Content="Logboek" Checked="Nav_Checked"/>
         </StackPanel>
 
         <!-- ===== page: apps ===== -->
@@ -131,24 +131,24 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                     <TextBlock x:Name="Status" Text="Klaar." FontSize="13" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                    <ProgressBar x:Name="Voortgang" Height="4" Margin="0,8,0,0" Background="{StaticResource Line}" Foreground="{StaticResource Accent}"
+                    <ProgressBar x:Name="Voortgang" Height="4" Margin="0,8,0,0" Background="{StaticResource Line}" Foreground="{StaticResource Primary}"
                                  BorderThickness="0" Visibility="Hidden" MaxWidth="420" HorizontalAlignment="Left" Width="420"/>
                 </StackPanel>
 
                 <StackPanel x:Name="KnoppenApps" Grid.Column="1" Orientation="Horizontal">
                     <Button Style="{StaticResource Ghost}" Content="Alles" Click="AppsAlles"/>
                     <Button Style="{StaticResource Ghost}" Content="Niets" Click="AppsNiets"/>
-                    <Button x:Name="InstalleerKnop" Style="{StaticResource Primary}" Content="Installeren" Click="Installeer"/>
+                    <Button x:Name="InstalleerKnop" Style="{StaticResource PrimaryBtn}" Content="Installeren" Click="Installeer"/>
                 </StackPanel>
                 <StackPanel x:Name="KnoppenTweaks" Grid.Column="1" Orientation="Horizontal" Visibility="Collapsed">
                     <CheckBox x:Name="Herstelpunt" Content="Eerst herstelpunt" IsChecked="True" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <Button Style="{StaticResource Ghost}" Content="Aanbevolen selecteren" Click="TweaksAanbevolen"/>
                     <Button x:Name="TerugKnop" Style="{StaticResource Ghost}" Content="Terugdraaien" Click="Terugdraaien"/>
-                    <Button x:Name="ToepasKnop" Style="{StaticResource Primary}" Content="Toepassen" Click="Toepassen"/>
+                    <Button x:Name="ToepasKnop" Style="{StaticResource PrimaryBtn}" Content="Toepassen" Click="Toepassen"/>
                 </StackPanel>
                 <StackPanel x:Name="KnoppenLog" Grid.Column="1" Orientation="Horizontal" Visibility="Collapsed">
                     <Button Style="{StaticResource Ghost}" Content="Verkenner herstarten" Click="VerkennerHerstarten"/>
-                    <Button Style="{StaticResource Primary}" Content="Kopieer logboek" Click="KopieerLog"/>
+                    <Button Style="{StaticResource PrimaryBtn}" Content="Kopieer logboek" Click="KopieerLog"/>
                 </StackPanel>
             </Grid>
         </Border>
