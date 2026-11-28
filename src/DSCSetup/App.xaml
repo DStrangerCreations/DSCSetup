@@ -194,7 +194,8 @@
         </Style>
 
         <Style x:Key="Chip" TargetType="Border">
-            <Setter Property="CornerRadius" Value="99"/>
+            <!-- Half the chip height: WPF does not clamp a larger radius like CSS does, it would draw an ellipse -->
+            <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="8,2"/>
             <Setter Property="Margin" Value="8,0,0,0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>

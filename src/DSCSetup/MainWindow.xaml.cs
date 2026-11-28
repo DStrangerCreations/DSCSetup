@@ -149,13 +149,12 @@ public partial class MainWindow : Window
 
     void WerkBeheerderBij()
     {
-        // Outlined chip, like the status badges in the CMS
-        AdminChip.Background = Brushes.Transparent;
-        AdminChip.BorderThickness = new Thickness(1);
-        AdminChip.BorderBrush = _beheerder ? Kleuren.Ok : Kleuren.Warn;
-        AdminChip.Padding = new Thickness(10, 3, 10, 3);
-        AdminTekst.Text = _beheerder ? "Beheerder ✓" : "Geen beheerder";
-        AdminTekst.Foreground = _beheerder ? Kleuren.Ok : Kleuren.Warn;
+        // Filled chip exactly like .chip / .chip.warn in the CMS: neutral grey, or light yellow with dark-brown text
+        AdminChip.BorderThickness = new Thickness(0);
+        AdminChip.Padding = new Thickness(9, 3, 9, 3);
+        AdminChip.Background = _beheerder ? (Brush)FindResource("Hover") : new SolidColorBrush(Color.FromRgb(0xFF, 0xF4, 0xCC));
+        AdminTekst.Text = _beheerder ? "Beheerder" : "Geen beheerder";
+        AdminTekst.Foreground = _beheerder ? (Brush)FindResource("Ink") : new SolidColorBrush(Color.FromRgb(0x6B, 0x52, 0x00));
         AdminKnop.Visibility = _beheerder ? Visibility.Collapsed : Visibility.Visible;
     }
 
