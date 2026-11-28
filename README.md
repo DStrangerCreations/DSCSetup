@@ -9,11 +9,16 @@ Een nieuwe Windows-pc in één keer klaar: **vink je apps aan** en **schoon Wind
 ### Apps installeren
 Vink aan wat je wilt en klik op **Installeren**. DSC Setup ziet zelf welke apps je al hebt.
 
-| Gaming | Communicatie | Productiviteit |
-|---|---|---|
-| Steam · Epic Games · Battle.net · Minecraft Launcher · CurseForge · Jagex Launcher | Discord · Outlook | Claude |
+| Onderdeel | Apps |
+|---|---|
+| **Gaming** | Steam · Epic Games · EA app · Battle.net · VALORANT + Riot Client · League of Legends + Riot Client · Minecraft Launcher · CurseForge · Jagex Launcher |
+| **Randapparatuur** | SteelSeries GG · Logitech G HUB · Corsair iCUE |
+| **Communicatie** | Discord · Outlook |
+| **Ontwikkelen** | Visual Studio Code · GitHub Desktop · Docker Desktop |
+| **Hulpmiddelen** | Claude · EarTrumpet |
 
 - Apps komen via **winget** (de officiële pakketbeheerder van Windows) of de **Microsoft Store**, altijd met het exacte pakket-id.
+- De **Riot Client** bestaat niet los in winget; hij komt mee met VALORANT of League of Legends (Europese servers).
 - De **Jagex Launcher** staat niet in winget. Die wordt van de officiële Jagex-server gedownload, en DSC Setup start hem **alleen als de digitale handtekening geldig is en van Jagex is**.
 
 ### Windows opschonen
