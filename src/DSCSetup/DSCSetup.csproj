@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DSCSetup</RootNamespace>
+    <AssemblyName>DSCSetup</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>DSCSetup.ico</ApplicationIcon>
+
+    <Version>0.1.0</Version>
+    <Product>DSC Setup</Product>
+    <Company>DSC</Company>
+    <Authors>Dylan S</Authors>
+    <Description>Apps installeren en Windows opschonen</Description>
+    <Copyright>© 2026 Dylan S</Copyright>
+    <!-- Also runs when only a newer .NET (9/10) is installed -->
+    <RollForward>Major</RollForward>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Inter (SIL Open Font License), same font as DSC Frame -->
+    <Resource Include="Fonts\*.otf" />
+    <None Update="Fonts\Inter-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DSCSetup.Core\DSCSetup.Core.csproj" />
+  </ItemGroup>
+
+</Project>
