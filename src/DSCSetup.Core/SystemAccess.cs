@@ -94,17 +94,17 @@ public sealed class DryRunSystem(ISystemAccess inner, Action<string> log) : ISys
     public RegistryState GetRegistry(Hive hive, string key, string name) => inner.GetRegistry(hive, key, name);
 
     public void SetRegistry(Hive hive, string key, string name, object value, RegistryValueKind kind) =>
-        log($"[proef] register {Pad(hive, key)}\\{Naam(name)} = {value} ({kind})");
+        log(Lang.T("[dry run] registry {0}\\{1} = {2} ({3})", Pad(hive, key), Naam(name), value, kind));
 
     public void DeleteRegistryValue(Hive hive, string key, string name) =>
-        log($"[proef] register {Pad(hive, key)}\\{Naam(name)} verwijderen");
+        log(Lang.T("[dry run] delete registry value {0}\\{1}", Pad(hive, key), Naam(name)));
 
-    public void DeleteRegistryKey(Hive hive, string key) => log($"[proef] registersleutel {Pad(hive, key)} verwijderen");
+    public void DeleteRegistryKey(Hive hive, string key) => log(Lang.T("[dry run] delete registry key {0}", Pad(hive, key)));
 
     public Task<ProcessResult> RunAsync(string file, IReadOnlyList<string> args, bool changesSystem, Action<string>? onLine = null, CancellationToken ct = default)
     {
         if (!changesSystem) return inner.RunAsync(file, args, false, onLine, ct);
-        log($"[proef] {file} {string.Join(' ', args.Select(a => a.Contains(' ') ? $"\"{a}\"" : a))}");
+        log(Lang.T("[dry run] {0}", $"{file} {string.Join(' ', args.Select(a => a.Contains(' ') ? $"\"{a}\"" : a))}"));
         return Task.FromResult(new ProcessResult(0, ""));
     }
 

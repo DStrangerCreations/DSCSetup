@@ -80,22 +80,22 @@ public sealed class AppInstaller(ISystemAccess system, Action<string> log, HttpC
     {
         try
         {
-            log($"{app.Name} installeren…");
+            log(Lang.T("Installing {0}…", app.Name));
             if (app.Source == AppSource.Direct) return await InstallDirectAsync(app, ct);
             var r = await system.RunAsync("winget", Winget.InstallArgs(app), changesSystem: true,
                 onLine: l => { if (!IsProgressNoise(l)) log("  " + l.Trim()); }, ct);
             var result = Winget.Interpret(r.ExitCode, r.Output);
             log(result switch
             {
-                InstallResult.Installed when system.IsDryRun => $"✓ {app.Name} zou nu geïnstalleerd worden (proef)",
-                InstallResult.Installed => $"✓ {app.Name} geïnstalleerd",
-                InstallResult.AlreadyInstalled => $"✓ {app.Name} was al geïnstalleerd",
-                _ => $"✗ {app.Name} mislukt (winget code 0x{r.ExitCode:X8})",
+                InstallResult.Installed when system.IsDryRun => Lang.T("✓ {0} would be installed now (dry run)", app.Name),
+                InstallResult.Installed => Lang.T("✓ {0} installed", app.Name),
+                InstallResult.AlreadyInstalled => Lang.T("✓ {0} was already installed", app.Name),
+                _ => Lang.T("✗ {0} failed (winget code 0x{1:X8})", app.Name, r.ExitCode),
             });
             return result;
         }
-        catch (OperationCanceledException) { log($"– {app.Name} geannuleerd"); return InstallResult.Cancelled; }
-        catch (Exception e) { log($"✗ {app.Name} mislukt: {e.Message}"); return InstallResult.Failed; }
+        catch (OperationCanceledException) { log(Lang.T("– {0} cancelled", app.Name)); return InstallResult.Cancelled; }
+        catch (Exception e) { log(Lang.T("✗ {0} failed: {1}", app.Name, e.Message)); return InstallResult.Failed; }
     }
 
     /// <summary>
@@ -105,28 +105,28 @@ public sealed class AppInstaller(ISystemAccess system, Action<string> log, HttpC
     async Task<InstallResult> InstallDirectAsync(AppItem app, CancellationToken ct)
     {
         if (app.DownloadUrl is null || app.Signer is null || !app.DownloadUrl.StartsWith("https://", StringComparison.Ordinal))
-            throw new InvalidOperationException("Directe download zonder https-adres of ondertekenaar");
+            throw new InvalidOperationException(Lang.T("Direct download without an https address or signer"));
         if (system.IsDryRun)
         {
-            log($"[proef] download {app.DownloadUrl}, controleer handtekening '{app.Signer}', start installatieprogramma");
+            log(Lang.T("[dry run] download {0}, check signature '{1}', start installer", app.DownloadUrl, app.Signer));
             return InstallResult.Installed;
         }
         var map = Path.Combine(Path.GetTempPath(), "DSCSetup");
         Directory.CreateDirectory(map);
         var bestand = Path.Combine(map, app.Id);
-        log($"  downloaden van {new Uri(app.DownloadUrl).Host}…");
+        log(Lang.T("  downloading from {0}…", new Uri(app.DownloadUrl).Host));
         await using (var s = await _http.GetStreamAsync(app.DownloadUrl, ct))
         await using (var f = File.Create(bestand)) await s.CopyToAsync(f, ct);
 
         if (!await SignedByAsync(bestand, app.Signer, ct))
         {
             File.Delete(bestand);
-            log($"✗ {app.Name}: handtekening klopt niet – bestand verwijderd en niet gestart");
+            log(Lang.T("✗ {0}: signature doesn't match – file deleted and not started", app.Name));
             return InstallResult.Failed;
         }
-        log("  handtekening gecontroleerd ✓ – het installatieprogramma van de maker opent nu");
+        log(Lang.T("  signature checked ✓ – the vendor's installer opens now"));
         var r = await system.RunAsync(bestand, [], changesSystem: true, ct: ct);
-        log(r.ExitCode == 0 ? $"✓ {app.Name} geïnstalleerd" : $"✗ {app.Name} gestopt (code {r.ExitCode})");
+        log(r.ExitCode == 0 ? Lang.T("✓ {0} installed", app.Name) : Lang.T("✗ {0} stopped (code {1})", app.Name, r.ExitCode));
         return r.ExitCode == 0 ? InstallResult.Installed : InstallResult.Failed;
     }
 

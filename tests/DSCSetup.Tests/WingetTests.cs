@@ -61,7 +61,7 @@ public class WingetTests
         Assert.Equal(InstallResult.Installed, await installer.InstallAsync(App("jagex")));
         Assert.Equal(InstallResult.Installed, await installer.InstallAsync(App("discord")));
         Assert.Empty(fake.Commands); // nothing reached the (fake) system
-        Assert.Contains(log, l => l.StartsWith("[proef] winget install --id Discord.Discord"));
-        Assert.Contains(log, l => l.Contains("handtekening 'Jagex'"));
+        Assert.Contains(log, l => l.StartsWith("[dry run] winget install --id Discord.Discord"));
+        Assert.Contains(log, l => l.Contains("signature 'Jagex'"));
     }
 }

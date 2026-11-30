@@ -23,42 +23,42 @@ public sealed record AppItem(
 public static class AppCatalog
 {
     public const string Gaming = "Gaming";
-    public const string Randapparatuur = "Randapparatuur";
-    public const string Communicatie = "Communicatie";
-    public const string Ontwikkelen = "Ontwikkelen";
-    public const string Hulpmiddelen = "Hulpmiddelen";
+    public const string Randapparatuur = "Peripherals";
+    public const string Communicatie = "Communication";
+    public const string Ontwikkelen = "Development";
+    public const string Hulpmiddelen = "Tools";
 
     public static IReadOnlyList<AppItem> All { get; } =
     [
         // ---------- game launchers ----------
-        new("steam", "Steam", Gaming, "De grootste pc-gamewinkel en launcher van Valve.", AppSource.Winget, "Valve.Steam"),
-        new("epic", "Epic Games Launcher", Gaming, "Epic Games Store, Fortnite en de wekelijkse gratis games.", AppSource.Winget, "EpicGames.EpicGamesLauncher"),
-        new("ea", "EA app", Gaming, "Launcher van Electronic Arts (EA SPORTS FC, Battlefield, The Sims).", AppSource.Winget, "ElectronicArts.EADesktop"),
-        new("battlenet", "Battle.net", Gaming, "Launcher van Blizzard (Overwatch, Diablo, WoW, Call of Duty).", AppSource.Winget, "Blizzard.BattleNet"),
+        new("steam", "Steam", Gaming, "The biggest PC game store and launcher, by Valve.", AppSource.Winget, "Valve.Steam"),
+        new("epic", "Epic Games Launcher", Gaming, "Epic Games Store, Fortnite and the weekly free games.", AppSource.Winget, "EpicGames.EpicGamesLauncher"),
+        new("ea", "EA app", Gaming, "Electronic Arts' launcher (EA SPORTS FC, Battlefield, The Sims).", AppSource.Winget, "ElectronicArts.EADesktop"),
+        new("battlenet", "Battle.net", Gaming, "Blizzard's launcher (Overwatch, Diablo, WoW, Call of Duty).", AppSource.Winget, "Blizzard.BattleNet"),
         // There is no stand-alone Riot Client in winget: it always comes with a game (EU servers).
-        new("valorant", "VALORANT + Riot Client", Gaming, "Installeert de Riot Client met VALORANT (Europese servers).", AppSource.Winget, "RiotGames.Valorant.EU"),
-        new("league", "League of Legends + Riot Client", Gaming, "Installeert de Riot Client met League of Legends (EU West).", AppSource.Winget, "RiotGames.LeagueOfLegends.EUW"),
-        new("minecraft", "Minecraft Launcher", Gaming, "De officiële launcher voor Minecraft Java & Bedrock.", AppSource.Winget, "Mojang.MinecraftLauncher"),
-        new("curseforge", "CurseForge", Gaming, "Mods en modpacks voor Minecraft en andere games.", AppSource.Winget, "Overwolf.CurseForge"),
-        new("jagex", "Jagex Launcher", Gaming, "Launcher voor RuneScape en Old School RuneScape.", AppSource.Direct,
+        new("valorant", "VALORANT + Riot Client", Gaming, "Installs the Riot Client with VALORANT (European servers).", AppSource.Winget, "RiotGames.Valorant.EU"),
+        new("league", "League of Legends + Riot Client", Gaming, "Installs the Riot Client with League of Legends (EU West).", AppSource.Winget, "RiotGames.LeagueOfLegends.EUW"),
+        new("minecraft", "Minecraft Launcher", Gaming, "The official launcher for Minecraft Java & Bedrock.", AppSource.Winget, "Mojang.MinecraftLauncher"),
+        new("curseforge", "CurseForge", Gaming, "Mods and modpacks for Minecraft and other games.", AppSource.Winget, "Overwolf.CurseForge"),
+        new("jagex", "Jagex Launcher", Gaming, "Launcher for RuneScape and Old School RuneScape.", AppSource.Direct,
             "Jagex Launcher Installer.exe", DownloadUrl: "https://cdn.jagex.com/Jagex%20Launcher%20Installer.exe", Signer: "Jagex"),
 
         // ---------- peripherals ----------
-        new("steelseries", "SteelSeries GG", Randapparatuur, "Software voor SteelSeries-muizen, -toetsenborden en -headsets (incl. Sonar).", AppSource.Winget, "SteelSeries.GG"),
-        new("ghub", "Logitech G HUB", Randapparatuur, "Instellingen en RGB voor Logitech G-apparaten.", AppSource.Winget, "Logitech.GHUB"),
-        new("icue", "Corsair iCUE", Randapparatuur, "RGB, ventilatoren en macro's voor Corsair-hardware.", AppSource.Winget, "Corsair.iCUE.5"),
+        new("steelseries", "SteelSeries GG", Randapparatuur, "Software for SteelSeries mice, keyboards and headsets (incl. Sonar).", AppSource.Winget, "SteelSeries.GG"),
+        new("ghub", "Logitech G HUB", Randapparatuur, "Settings and RGB for Logitech G devices.", AppSource.Winget, "Logitech.GHUB"),
+        new("icue", "Corsair iCUE", Randapparatuur, "RGB, fans and macros for Corsair hardware.", AppSource.Winget, "Corsair.iCUE.5"),
 
         // ---------- communication ----------
-        new("discord", "Discord", Communicatie, "Chatten, bellen en streamen met vrienden en communities.", AppSource.Winget, "Discord.Discord"),
-        new("outlook", "Outlook", Communicatie, "De nieuwe Outlook voor Windows: mail en agenda.", AppSource.MsStore, "9NRX63209R7B"),
+        new("discord", "Discord", Communicatie, "Chat, call and stream with friends and communities.", AppSource.Winget, "Discord.Discord"),
+        new("outlook", "Outlook", Communicatie, "The new Outlook for Windows: mail and calendar.", AppSource.MsStore, "9NRX63209R7B"),
 
         // ---------- development ----------
-        new("vscode", "Visual Studio Code", Ontwikkelen, "Code-editor van Microsoft met duizenden extensies.", AppSource.Winget, "Microsoft.VisualStudioCode"),
-        new("githubdesktop", "GitHub Desktop", Ontwikkelen, "Git met een overzichtelijke interface: committen, pushen, branches.", AppSource.Winget, "GitHub.GitHubDesktop"),
-        new("docker", "Docker Desktop", Ontwikkelen, "Containers draaien op Windows. Vraagt bij de eerste start om WSL 2.", AppSource.Winget, "Docker.DockerDesktop"),
+        new("vscode", "Visual Studio Code", Ontwikkelen, "Microsoft's code editor with thousands of extensions.", AppSource.Winget, "Microsoft.VisualStudioCode"),
+        new("githubdesktop", "GitHub Desktop", Ontwikkelen, "Git with a clear interface: commit, push, branches.", AppSource.Winget, "GitHub.GitHubDesktop"),
+        new("docker", "Docker Desktop", Ontwikkelen, "Run containers on Windows. Asks for WSL 2 on first start.", AppSource.Winget, "Docker.DockerDesktop"),
 
         // ---------- tools ----------
-        new("claude", "Claude", Hulpmiddelen, "De desktop-app van Anthropic's AI-assistent Claude.", AppSource.Winget, "Anthropic.Claude"),
-        new("eartrumpet", "EarTrumpet", Hulpmiddelen, "Volume per app regelen vanuit het systeemvak.", AppSource.Winget, "File-New-Project.EarTrumpet"),
+        new("claude", "Claude", Hulpmiddelen, "The desktop app of Anthropic's AI assistant Claude.", AppSource.Winget, "Anthropic.Claude"),
+        new("eartrumpet", "EarTrumpet", Hulpmiddelen, "Per-app volume control from the system tray.", AppSource.Winget, "File-New-Project.EarTrumpet"),
     ];
 }

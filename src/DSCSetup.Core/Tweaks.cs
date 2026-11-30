@@ -4,7 +4,7 @@ namespace DSCSetup.Core;
 
 public enum TweakLevel
 {
-    /// <summary>Safe for practically everyone; preselected with "Aanbevolen selecteren".</summary>
+    /// <summary>Safe for practically everyone; preselected with "Select recommended".</summary>
     Aanbevolen,
     /// <summary>A matter of taste.</summary>
     Optioneel,
@@ -47,10 +47,10 @@ public sealed record Tweak(
 public static class TweakCatalog
 {
     public const string Privacy = "Privacy";
-    public const string Start = "Start & zoeken";
-    public const string Verkenner = "Verkenner";
-    public const string Gaming = "Gaming & prestaties";
-    public const string Bloat = "Voorgeïnstalleerde apps";
+    public const string Start = "Start & search";
+    public const string Verkenner = "File Explorer";
+    public const string Gaming = "Gaming & performance";
+    public const string Bloat = "Preinstalled apps";
 
     const string Policies = @"SOFTWARE\Policies\Microsoft\Windows";
     const string Cdm = @"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager";
@@ -69,77 +69,77 @@ public static class TweakCatalog
     public static IReadOnlyList<Tweak> All { get; } =
     [
         // ---------- privacy ----------
-        new("telemetrie", "Telemetrie beperken", Privacy,
-            "Stuurt Microsoft alleen de verplichte diagnosegegevens en zet de telemetriedienst uit.", TweakLevel.Aanbevolen,
+        new("telemetrie", "Limit telemetry", Privacy,
+            "Sends Microsoft only the required diagnostic data and turns off the telemetry service.", TweakLevel.Aanbevolen,
             [HKLM($@"{Policies}\DataCollection", "AllowTelemetry", 1), new SetServiceStart("DiagTrack", 4, DefaultStart: 2)]),
-        new("advertentie-id", "Advertentie-ID uit", Privacy,
-            "Apps kunnen je niet meer volgen met een advertentie-ID voor gepersonaliseerde reclame.", TweakLevel.Aanbevolen,
+        new("advertentie-id", "Advertising ID off", Privacy,
+            "Apps can no longer track you with an advertising ID for personalised ads.", TweakLevel.Aanbevolen,
             [HKCU(@"Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo", "Enabled", 0, dflt: 1)]),
-        new("activiteit", "Activiteitengeschiedenis uit", Privacy,
-            "Windows houdt niet meer bij welke apps en bestanden je gebruikt, en stuurt dat niet door.", TweakLevel.Aanbevolen,
+        new("activiteit", "Activity history off", Privacy,
+            "Windows no longer keeps track of which apps and files you use, and doesn't send it on.", TweakLevel.Aanbevolen,
             [HKLM($@"{Policies}\System", "PublishUserActivities", 0), HKLM($@"{Policies}\System", "UploadUserActivities", 0)]),
-        new("op-maat", "Geen 'ervaringen op maat'", Privacy,
-            "Microsoft gebruikt je diagnosegegevens niet voor persoonlijke tips en aanbiedingen.", TweakLevel.Aanbevolen,
+        new("op-maat", "No 'tailored experiences'", Privacy,
+            "Microsoft doesn't use your diagnostic data for personal tips and offers.", TweakLevel.Aanbevolen,
             [HKCU(@"Software\Microsoft\Windows\CurrentVersion\Privacy", "TailoredExperiencesWithDiagnosticDataEnabled", 0, dflt: 1)]),
 
         // ---------- start & search ----------
-        new("suggesties", "Reclame en suggesties uit", Start,
-            "Geen 'aanbevolen' apps in Start, geen tips en geen stilletjes geïnstalleerde spelletjes zoals Candy Crush.", TweakLevel.Aanbevolen,
+        new("suggesties", "Ads and suggestions off", Start,
+            "No 'recommended' apps in Start, no tips and no silently installed games like Candy Crush.", TweakLevel.Aanbevolen,
             [
                 HKCU(Cdm, "SubscribedContent-338388Enabled", 0, 1), HKCU(Cdm, "SubscribedContent-338389Enabled", 0, 1),
                 HKCU(Cdm, "SubscribedContent-353694Enabled", 0, 1), HKCU(Cdm, "SubscribedContent-353696Enabled", 0, 1),
                 HKCU(Cdm, "SystemPaneSuggestionsEnabled", 0, 1), HKCU(Cdm, "SilentInstalledAppsEnabled", 0, 1),
                 HKCU(Advanced, "Start_IrisRecommendations", 0, 1),
             ]),
-        new("bing", "Bing uit Start-zoeken", Start,
-            "Zoeken in Start zoekt alleen op je pc, niet meer op internet via Bing.", TweakLevel.Aanbevolen,
+        new("bing", "Bing out of Start search", Start,
+            "Searching in Start only searches your PC, no longer the internet via Bing.", TweakLevel.Aanbevolen,
             [HKCU(@"Software\Policies\Microsoft\Windows\Explorer", "DisableSearchBoxSuggestions", 1)]),
-        new("widgets", "Widgets uit", Start,
-            "Verwijdert het nieuws- en weerpaneel uit de taakbalk.", TweakLevel.Aanbevolen,
+        new("widgets", "Widgets off", Start,
+            "Removes the news and weather panel from the taskbar.", TweakLevel.Aanbevolen,
             [HKLM(@"SOFTWARE\Policies\Microsoft\Dsh", "AllowNewsAndInterests", 0)]),
-        new("copilot", "Copilot uit", Start,
-            "Zet Windows Copilot uit. Laat dit staan als je Copilot gebruikt.", TweakLevel.Optioneel,
+        new("copilot", "Copilot off", Start,
+            "Turns off Windows Copilot. Leave this alone if you use Copilot.", TweakLevel.Optioneel,
             [HKCU(@"Software\Policies\Microsoft\Windows\WindowsCopilot", "TurnOffWindowsCopilot", 1)]),
 
         // ---------- File Explorer ----------
-        new("extensies", "Bestandsextensies tonen", Verkenner,
-            "Laat zien of iets .exe, .pdf of .jpg is – beschermt ook tegen 'factuur.pdf.exe'.", TweakLevel.Aanbevolen,
+        new("extensies", "Show file extensions", Verkenner,
+            "Shows whether something is .exe, .pdf or .jpg – also protects against 'invoice.pdf.exe'.", TweakLevel.Aanbevolen,
             [HKCU(Advanced, "HideFileExt", 0, dflt: 1)], RestartExplorer: true),
-        new("verborgen", "Verborgen bestanden tonen", Verkenner,
-            "Toont verborgen mappen zoals AppData.", TweakLevel.Optioneel,
+        new("verborgen", "Show hidden files", Verkenner,
+            "Shows hidden folders such as AppData.", TweakLevel.Optioneel,
             [HKCU(Advanced, "Hidden", 1, dflt: 2)], RestartExplorer: true),
-        new("contextmenu", "Klassiek rechtermuismenu", Verkenner,
-            "Direct het volledige menu bij rechtsklikken, zonder 'Meer opties weergeven'.", TweakLevel.Optioneel,
+        new("contextmenu", "Classic right-click menu", Verkenner,
+            "The full menu straight away when you right-click, without 'Show more options'.", TweakLevel.Optioneel,
             [new SetRegistry(Hive.CurrentUser, $@"{ContextMenuKey}\InprocServer32", "", "", Sz, UndoDeleteKey: ContextMenuKey)], RestartExplorer: true),
 
         // ---------- gaming & performance ----------
-        new("gamedvr", "Game DVR uit", Gaming,
-            "Stopt het opnemen op de achtergrond tijdens het gamen – scheelt prestaties. De Xbox Game Bar blijft werken.", TweakLevel.Aanbevolen,
+        new("gamedvr", "Game DVR off", Gaming,
+            "Stops background recording while gaming – saves performance. The Xbox Game Bar keeps working.", TweakLevel.Aanbevolen,
             [HKCU(@"System\GameConfigStore", "GameDVR_Enabled", 0, dflt: 1), HKLM($@"{Policies}\GameDVR", "AllowGameDVR", 0)]),
-        new("muis", "Muisversnelling uit", Gaming,
-            "Zet 'Nauwkeurigheid van aanwijzer verbeteren' uit, zodat je muis voorspelbaar beweegt (fijn bij shooters).", TweakLevel.Optioneel,
+        new("muis", "Mouse acceleration off", Gaming,
+            "Turns off 'Enhance pointer precision' so your mouse moves predictably (nice for shooters).", TweakLevel.Optioneel,
             [
                 HKCU(@"Control Panel\Mouse", "MouseSpeed", "0", "1", Sz),
                 HKCU(@"Control Panel\Mouse", "MouseThreshold1", "0", "6", Sz),
                 HKCU(@"Control Panel\Mouse", "MouseThreshold2", "0", "10", Sz),
             ]),
-        new("energie", "Energieplan: hoge prestaties", Gaming,
-            "Je processor schakelt niet terug naar zuinig. Op een laptop kost dit accuduur.", TweakLevel.LetOp,
+        new("energie", "Power plan: high performance", Gaming,
+            "Your processor doesn't drop back to power saving. On a laptop this costs battery life.", TweakLevel.LetOp,
             [new SetPowerPlan(PowerPlans.HighPerformance)]),
 
         // ---------- preinstalled apps (can't be undone automatically) ----------
-        Bloatware("bloat-nieuws", "Microsoft Nieuws", "Microsoft.BingNews", "Nieuwsapp van Microsoft."),
-        Bloatware("bloat-weer", "Weer", "Microsoft.BingWeather", "Weerapp van Microsoft.", TweakLevel.Optioneel),
-        Bloatware("bloat-solitaire", "Solitaire Collection", "Microsoft.MicrosoftSolitaireCollection", "Kaartspellen met reclame."),
-        Bloatware("bloat-tips", "Tips", "Microsoft.Getstarted", "De 'Aan de slag'-app."),
-        Bloatware("bloat-hulp", "Hulp vragen", "Microsoft.GetHelp", "Supportapp van Microsoft."),
-        Bloatware("bloat-feedback", "Feedback-hub", "Microsoft.WindowsFeedbackHub", "Feedback sturen naar Microsoft."),
-        Bloatware("bloat-clipchamp", "Clipchamp", "Clipchamp.Clipchamp", "Video-editor van Microsoft."),
-        Bloatware("bloat-powerautomate", "Power Automate", "Microsoft.PowerAutomateDesktop", "Automatiseringstool voor bedrijven."),
-        Bloatware("bloat-cortana", "Cortana", "Microsoft.549981C3F5F10", "De oude spraakassistent."),
-        Bloatware("bloat-kaarten", "Kaarten", "Microsoft.WindowsMaps", "Kaartenapp van Microsoft.", TweakLevel.Optioneel),
-        Bloatware("bloat-todo", "Microsoft To Do", "Microsoft.Todos", "Takenlijst-app.", TweakLevel.Optioneel),
-        Bloatware("bloat-office", "Microsoft 365-app (Office-hub)", "Microsoft.MicrosoftOfficeHub", "Startscherm voor Office; Outlook zelf blijft gewoon werken.", TweakLevel.Optioneel),
+        Bloatware("bloat-nieuws", "Microsoft News", "Microsoft.BingNews", "Microsoft's news app."),
+        Bloatware("bloat-weer", "Weather", "Microsoft.BingWeather", "Microsoft's weather app.", TweakLevel.Optioneel),
+        Bloatware("bloat-solitaire", "Solitaire Collection", "Microsoft.MicrosoftSolitaireCollection", "Card games with ads."),
+        Bloatware("bloat-tips", "Tips", "Microsoft.Getstarted", "The 'Get Started' app."),
+        Bloatware("bloat-hulp", "Get Help", "Microsoft.GetHelp", "Microsoft's support app."),
+        Bloatware("bloat-feedback", "Feedback Hub", "Microsoft.WindowsFeedbackHub", "Send feedback to Microsoft."),
+        Bloatware("bloat-clipchamp", "Clipchamp", "Clipchamp.Clipchamp", "Microsoft's video editor."),
+        Bloatware("bloat-powerautomate", "Power Automate", "Microsoft.PowerAutomateDesktop", "Automation tool for businesses."),
+        Bloatware("bloat-cortana", "Cortana", "Microsoft.549981C3F5F10", "The old voice assistant."),
+        Bloatware("bloat-kaarten", "Maps", "Microsoft.WindowsMaps", "Microsoft's maps app.", TweakLevel.Optioneel),
+        Bloatware("bloat-todo", "Microsoft To Do", "Microsoft.Todos", "To-do list app.", TweakLevel.Optioneel),
+        Bloatware("bloat-office", "Microsoft 365 app (Office hub)", "Microsoft.MicrosoftOfficeHub", "Start screen for Office; Outlook itself keeps working.", TweakLevel.Optioneel),
     ];
 }
 

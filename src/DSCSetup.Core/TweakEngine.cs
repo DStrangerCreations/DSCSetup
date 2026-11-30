@@ -85,7 +85,7 @@ public sealed partial class TweakEngine(ISystemAccess sys, BackupStore backups, 
 
     public async Task ApplyAsync(Tweak t, SystemSnapshot s, CancellationToken ct = default)
     {
-        log($"▶ {t.Name}");
+        log($"▶ {Lang.T(t.Name)}");
         // Back up first (only if we don't already have the original), never in dry-run mode.
         if (!sys.IsDryRun && backups.Get(t.Key) is null) backups.Set(t.Key, Snapshot(t, s));
 
@@ -106,16 +106,16 @@ public sealed partial class TweakEngine(ISystemAccess sys, BackupStore backups, 
                     break;
                 case SetPowerPlan p:
                     var r2 = await sys.RunAsync("powercfg", ["/setactive", p.SchemeGuid], true, ct: ct);
-                    if (r2.ExitCode != 0) log("  dit energieplan bestaat niet op deze pc – overgeslagen");
+                    if (r2.ExitCode != 0) log(Lang.T("  this power plan doesn't exist on this PC – skipped"));
                     break;
             }
         }
-        log(sys.IsDryRun ? $"✓ {t.Name} (proef – niets gewijzigd)" : $"✓ {t.Name}");
+        log(sys.IsDryRun ? Lang.T("✓ {0} (dry run – nothing changed)", Lang.T(t.Name)) : $"✓ {Lang.T(t.Name)}");
     }
 
     async Task RemoveAppxAsync(string package, CancellationToken ct)
     {
-        if (!PackageName().IsMatch(package)) throw new ArgumentException($"Ongeldige pakketnaam: {package}");
+        if (!PackageName().IsMatch(package)) throw new ArgumentException(Lang.T("Invalid package name: {0}", package));
         // For the current user, all users and new accounts (provisioned).
         var script = $"Get-AppxPackage -AllUsers -Name '{package}' | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; " +
                      $"Get-AppxProvisionedPackage -Online | Where-Object DisplayName -eq '{package}' | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null";
@@ -142,8 +142,8 @@ public sealed partial class TweakEngine(ISystemAccess sys, BackupStore backups, 
 
     public async Task UndoAsync(Tweak t, CancellationToken ct = default)
     {
-        if (!t.Undoable) { log($"– {t.Name}: kan niet automatisch terug – installeer de app opnieuw via de Microsoft Store"); return; }
-        log($"↶ {t.Name}");
+        if (!t.Undoable) { log(Lang.T("– {0}: can't be undone automatically – reinstall the app from the Microsoft Store", Lang.T(t.Name))); return; }
+        log($"↶ {Lang.T(t.Name)}");
         var b = backups.Get(t.Key);
         foreach (var a in t.Actions)
         {
@@ -167,7 +167,7 @@ public sealed partial class TweakEngine(ISystemAccess sys, BackupStore backups, 
             }
         }
         if (!sys.IsDryRun) backups.Remove(t.Key);
-        log(sys.IsDryRun ? $"✓ {t.Name} zou teruggedraaid worden (proef)" : $"✓ {t.Name} teruggedraaid");
+        log(sys.IsDryRun ? Lang.T("✓ {0} would be undone (dry run)", Lang.T(t.Name)) : Lang.T("✓ {0} undone", Lang.T(t.Name)));
     }
 
     void Restore(RegistryBackup o, string? undoDeleteKey)
@@ -192,10 +192,10 @@ public sealed partial class TweakEngine(ISystemAccess sys, BackupStore backups, 
     /// <summary>Windows allows one restore point per 24 hours by default; a failure is reported, not fatal.</summary>
     public async Task<bool> CreateRestorePointAsync(CancellationToken ct = default)
     {
-        log("Herstelpunt maken…");
+        log(Lang.T("Creating a restore point…"));
         var r = await sys.RunAsync("powershell", ["-NoProfile", "-NonInteractive", "-Command",
             "Checkpoint-Computer -Description 'DSC Setup' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop"], true, ct: ct);
-        log(sys.IsDryRun ? "✓ Herstelpunt zou nu gemaakt worden (proef)" : r.ExitCode == 0 ? "✓ Herstelpunt gemaakt" : "⚠ Geen herstelpunt gemaakt (Systeembeveiliging staat uit, of er is vandaag al een gemaakt)");
+        log(Lang.T(sys.IsDryRun ? "✓ A restore point would be created now (dry run)" : r.ExitCode == 0 ? "✓ Restore point created" : "⚠ No restore point created (System Protection is off, or one was already made today)"));
         return r.ExitCode == 0;
     }
 }

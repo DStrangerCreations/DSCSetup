@@ -15,7 +15,7 @@
     <Product>DSC Setup</Product>
     <Company>DSC</Company>
     <Authors>Dylan S</Authors>
-    <Description>Apps installeren en Windows opschonen</Description>
+    <Description>Install apps and clean up Windows</Description>
     <Copyright>© 2026 Dylan S</Copyright>
     <!-- Also runs when only a newer .NET (9/10) is installed -->
     <RollForward>Major</RollForward>

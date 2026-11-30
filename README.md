@@ -70,7 +70,9 @@ dotnet publish src/DSCSetup -c Release -r win-x64 --self-contained false -p:Publ
 
 Omdat alle wijzigingen via `ISystemAccess` lopen, krijg je de proefmodus (`DryRunSystem`) en testbaarheid (`FakeSystem`) vanzelf. Een tweak kan niets wijzigen buiten het logboek om.
 
-De schermafbeeldingen hierboven maakt de app zelf: `DSCSetup.exe --render docs` tekent elke pagina naar een PNG, in proefmodus.
+De schermafbeeldingen hierboven maakt de app zelf: `DSCSetup.exe --render docs --lang en` tekent elke pagina naar een PNG, in proefmodus.
+
+**Taal:** de app is standaard Engels; met de knop EN/NL rechts in de tabbalk schakel je naar Nederlands (de keuze wordt bewaard in `HKCUSoftwareDSCSetup`). Alle teksten staan in het Engels in de code, de Nederlandse vertalingen in `src/DSCSetup.Core/Lang.cs`.
 
 ---
 

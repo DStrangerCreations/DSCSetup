@@ -96,7 +96,7 @@ public sealed class TweakEngineTests : IDisposable
         await e.ApplyAsync(nieuws, _leeg);
         Assert.Contains(_sys.Commands, c => c.StartsWith("powershell") && c.Contains("Remove-AppxPackage") && c.Contains("'Microsoft.BingNews'"));
         await e.UndoAsync(nieuws);
-        Assert.Contains(_log, l => l.Contains("kan niet automatisch terug"));
+        Assert.Contains(_log, l => l.Contains("can't be undone automatically"));
     }
 
     [Fact]
@@ -107,7 +107,7 @@ public sealed class TweakEngineTests : IDisposable
         await e.ApplyAsync(T("extensies"), _leeg);
         Assert.Equal(1, _sys.Value(Hive.CurrentUser, Advanced, "HideFileExt"));
         Assert.False(File.Exists(_backupFile));
-        Assert.Contains(_log, l => l.StartsWith("[proef] register HKCU\\") && l.Contains("HideFileExt = 0"));
+        Assert.Contains(_log, l => l.StartsWith("[dry run] registry HKCU\\") && l.Contains("HideFileExt = 0"));
     }
 
     [Fact]

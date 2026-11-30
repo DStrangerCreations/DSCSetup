@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Media;
 using DSCSetup.Core;
+using static DSCSetup.Core.Lang;
 
 namespace DSCSetup;
 
@@ -24,27 +25,41 @@ static class Kleuren
     public static readonly SolidColorBrush Ok = B("#5DFF9B"), Warn = B("#FF9F0A"), Bad = B("#FF6B5E"), Soft = B("#A6ABC8"), Blue = B("#4DB3FF");
 }
 
+/// <summary>What the app card shows under the description.</summary>
+public enum AppState { Unknown, Installed, NotInstalled, Busy, Done, Failed, Cancelled }
+
 public sealed class AppVm(AppItem item) : Observable
 {
     public AppItem Item { get; } = item;
     public string Name => Item.Name;
-    public string Description => Item.Description;
-    public string Bron => Item.Source switch { AppSource.MsStore => "Microsoft Store", AppSource.Direct => "Officiële download", _ => "winget" };
+    public string Description => T(Item.Description);
+    public string Bron => Item.Source switch { AppSource.MsStore => "Microsoft Store", AppSource.Direct => T("Official download"), _ => "winget" };
 
     bool _selected;
     public bool Selected { get => _selected; set => Set(ref _selected, value); }
 
-    string _status = "…";
-    public string Status { get => _status; set { Set(ref _status, value); Changed(nameof(StatusKleur)); } }
+    AppState _state;
+    public AppState State { get => _state; set { Set(ref _state, value); Changed(nameof(Status)); Changed(nameof(StatusKleur)); } }
+
+    public string Status => State switch
+    {
+        AppState.Installed => T("Installed"),
+        AppState.NotInstalled => T("Not installed"),
+        AppState.Busy => T("Working…"),
+        AppState.Done => T("✓ Done"),
+        AppState.Failed => T("Failed"),
+        AppState.Cancelled => T("Cancelled"),
+        _ => "…",
+    };
 
     bool _installed;
     public bool Installed { get => _installed; set => Set(ref _installed, value); }
 
-    public Brush StatusKleur => Status switch
+    public Brush StatusKleur => State switch
     {
-        "Geïnstalleerd" or "✓ Klaar" => Kleuren.Ok,
-        "Bezig…" => Kleuren.Blue,
-        "Mislukt" => Kleuren.Bad,
+        AppState.Installed or AppState.Done => Kleuren.Ok,
+        AppState.Busy => Kleuren.Blue,
+        AppState.Failed => Kleuren.Bad,
         _ => Kleuren.Soft,
     };
 }
@@ -52,9 +67,9 @@ public sealed class AppVm(AppItem item) : Observable
 public sealed class TweakVm(Tweak tweak) : Observable
 {
     public Tweak Tweak { get; } = tweak;
-    public string Name => Tweak.Name;
-    public string Description => Tweak.Description + (Tweak.Undoable ? "" : " Niet automatisch terug te zetten (wel opnieuw te installeren via de Store).");
-    public string Niveau => Tweak.Level switch { TweakLevel.Aanbevolen => "Aanbevolen", TweakLevel.LetOp => "Let op", _ => "Optioneel" };
+    public string Name => T(Tweak.Name);
+    public string Description => T(Tweak.Description) + (Tweak.Undoable ? "" : T(" Can't be undone automatically (you can reinstall it from the Store)."));
+    public string Niveau => T(Tweak.Level switch { TweakLevel.Aanbevolen => "Recommended", TweakLevel.LetOp => "Caution", _ => "Optional" });
     public Brush NiveauKleur => Tweak.Level switch { TweakLevel.Aanbevolen => Kleuren.Ok, TweakLevel.LetOp => Kleuren.Warn, _ => Kleuren.Soft };
 
     bool _selected;
@@ -64,9 +79,9 @@ public sealed class TweakVm(Tweak tweak) : Observable
     public TweakStatus? Status { get => _status; set { Set(ref _status, value); Changed(nameof(StatusTekst)); Changed(nameof(StatusKleur)); } }
     public string StatusTekst => Status switch
     {
-        TweakStatus.Actief => Tweak.Undoable ? "● Actief" : "● Verwijderd",
-        TweakStatus.Gedeeltelijk => "◐ Gedeeltelijk",
-        TweakStatus.NietActief => "○ Niet actief",
+        TweakStatus.Actief => T(Tweak.Undoable ? "● Active" : "● Removed"),
+        TweakStatus.Gedeeltelijk => T("◐ Partly"),
+        TweakStatus.NietActief => T("○ Not active"),
         _ => "…",
     };
     public Brush StatusKleur => Status switch { TweakStatus.Actief => Kleuren.Ok, TweakStatus.Gedeeltelijk => Kleuren.Warn, _ => Kleuren.Soft };
